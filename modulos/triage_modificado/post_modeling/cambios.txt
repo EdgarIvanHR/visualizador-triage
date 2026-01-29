@@ -1,0 +1,8 @@
+En la versión de triage que tengo (5.5.1) el módulo Base no servía. Concretamente la clase SingleModelAnalyzer que genera los cross tabs para los modelos individuales. El error se arrastra hasta el módulo CatwalkStorage de Triage. Concretamente, método download de la clase S3Store en línea 154. 
+Esa es la única modificación que se hizo en CatwalkStorage.
+
+En en módulo Base se tuvieron que hacer unas cuantas adcuaciones más :
+- en la línea 116 y 117. Ya que la tabla de predicciones del proyecto no tiene matrix_uuid (podría, pero ya no lo agregué), se omite esa parte del where. No afecta porque el model_id basta en nuestro caso, porque la tabla public.resultados_predicciones está filtrada previamente para tener solo predicciones de los experimentos.
+- En la línea 139 se omite el campo  "test_label_timespan"
+- Los valores por defaul del método crosstabs_pos_vs_neg se cambian por los nombres de las tablas del proyecto (línea 355)
+- El método display_crosstabs_pos_vs_neg lo cambié para que se hiciera con plotly (línea 492)

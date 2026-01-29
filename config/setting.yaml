@@ -1,0 +1,20 @@
+# Evaluation configuration
+evaluation_table_schema: ${EVAL_SCHEMA}
+evaluation_table_name: ${EVAL_TABLE}
+
+# Prediction configuration
+prediction_table_schema: ${PRED_SCHEMA}
+prediction_table_name: ${PRED_TABLE}
+
+# Path to S3 bucket
+S3_path: ${S3_PATH}
+
+# DB role
+data_base_role: ${TRIAGEUSER}
+
+# Path to the translator file
+experiment_translator_path: ${TRANSLATOR_PATH}
+
+# Optional
+width: ${WIDTH}
+

@@ -1,0 +1,37 @@
+Las modificaciones que se hicieron a estos módulos de Triage son para cubrir dos necesidades: 1. cambiar la función que genera los gráficos y 2. Que la audtoría (suena raro) de los modelos, pudiese hacerse tomando en cuenta las unidades evaluadas (evaluated_units) de la tabla de evaluaciones propia del proyecto (public.new_evaluation).
+
+
+
+Los cambios que se hicieron para cumplir el objetivo 1 fueron:
+
+- Cambios en el módulo model_group_performance en la clase ModelGroupPerformancePlotter  y en el módulo distance_from_best en la clase BestDistancePlotter.  Se sobreescribieron los métodos que generan las gráficas que se generan en el primer filtro que hace Audition.
+
+- Obviamente, el módulo plotter también cambió para que los gráficos se generaran en plotly y para que se tuviera la opción de regresar la figura generada en lugar de solo mostrarla.
+
+- En Auditon My Auditoner se modificó el constructor para que se utilicen las clases MyDistanceFromBestTable, MyBestDistancePlotter y MyModelGroupPerformancePlotter
+
+- En Audition MyAuditioner se sobreescribió  el métodos que generan los gráficos iniciales: plot_model_groups, para que regresara los plots en lugar de solo graficarlos.
+
+
+
+
+Los cambios que se hicieron para cumplir el objetivo 2 fueron:
+
+- En Auditon MyAuditoner se agregó (no recuerdo si ya estaba) el atributo subset, que no tiene nada que ver con el subset de triage, es el subset de unidades evaluadas. Es decir, es el campo "evaluate_units" de nuestra propia tabla de evaluaciones. Este parámetro es pasado a MyDistanceFromBestTable.
+
+- La clase MyDistanceFromBestTable recibe un parámetro más, que es el "subset" alias "evaluated_units"
+
+- El método _populate de la clase MyDistanceFromBestTable del módulo distance_from_best, recibiera un parámetro más, que es el conjunto de unidades evaluadas (evaluated_units). La lógica de la qery no se toca, todo queda igual.
+
+
+
+
+Cambios extra : 
+
+Cambios en ModelGroupPerfomrancePlotter método generate_plot_data: la query del df no funciona para nuestra versión de Triage, nosotros no tenemos el esquema model_metadata.
+
+
+
+
+
+
