@@ -1,5 +1,9 @@
 # Post-modeling Dashboard Triage
 
+<p align="center">
+  <img src="assets/gift_demo.gif" width="750" alt="Dashboard demo">
+</p>
+
 This project aims to develop a visual dashboard application that uses the results from Triage post-modeling to explore and identify the best models according to several metrics.
 
 If you have a typical Triage structure and have already run one or more experiments, you can clone this repository and follow the Steps below to implement this app as a tool in your analysis.
